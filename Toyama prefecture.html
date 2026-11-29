@@ -1,0 +1,561 @@
+﻿<!DOCTYPE html>
+
+<html lang="ja">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+    <title>旅テロ＆飯テロ！</title>
+
+    <style>
+
+
+        /**html全体の設定*/
+
+        html, body {
+            font-family: Arial,sans-serif;
+            font-size: 45px;
+            color: saddlebrown;
+            margin: 0;
+            background-image: url("GreenBackground3.PNG");
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            background-size:100%,100%;
+            background-color: floralwhite;
+        }
+
+
+            /**ヘッダー部分の設定*/
+
+        .site-header {
+            width: 100%;
+            aspect-ratio: 1000 / 615;
+            height: 400px;
+            background-image: url("images/E7.jpg");
+            background-size: 100% 100%;
+            background-position: center;
+            background-repeat: no-repeat;
+            box-sizing: border-box;
+            padding: 50px 70px;
+            overflow:hidden;
+            isolation:isolate;
+            position:relative;
+        }
+
+        .header-bg {
+            position:absolute;
+            inset:0;
+            z-index:-1;
+            background-size:100% 100%;
+            background-position:inherit;
+            background-repeat:no-repeat;
+            opacity:0;
+            transition:opacity 2s ease-in-out;
+        }
+
+        .header-bg.active{
+            opacity:1;
+        }
+
+
+        /* ノートPC */
+        @media screen and (min-width: 900px) and (max-width: 1000px) {
+            .site-header {
+                background-position: 65% center;
+            }
+        }
+        /* タブレット */
+        @media screen and (min-width: 600px) and (max-width: 900px) {
+            .site-header {
+                background-position: 60% center;
+            }
+        }
+        /* スマホ */
+        @media screen and (max-width: 600px) {
+            .site-header {
+                background-position: 65% center;
+            }
+        }
+
+        /*Landscape Foods Home”の設定*/
+        .nav-link {
+            font: 80px;
+            display: block;
+            color: purple;
+            font-size: clamp(22px, 3vw, 45px);
+            text-decoration: none;
+            line-height: 1.4;
+            font-weight: bold;
+            list-style:none;
+        }
+
+            .nav-link:visited {
+                color: purple; /* 訪問済みでも同じ色にする */
+            }
+
+            .nav-link:hover {
+                color: mediumslateblue; /* マウスを乗せたときの色 */
+            }
+
+        .site-nav {
+            color: blue;
+            list-style: none;
+            padding: 0;
+            margin: 0;
+
+        }
+
+/*「飯テロ＆旅テロの設定*/
+        .brand {
+            color: forestgreen;
+            font-size:50px;
+            font-weight:bold;
+        }
+
+ /*内容記載部分の設定*/       
+    .container {
+                max-width: 1200px;
+                margin: 24px auto;
+                padding: 0 16px;
+                text-align: center;
+                border-radius:8px;
+            }
+
+    /*記載カードの背景設定*/
+        .hero {
+            background-color: midnightblue;
+            font: 300px;
+            border-radius:8px;
+        }
+            
+
+    /*飯と風景で伝える・富山宇奈月生活の設定*/
+            .center {
+                text-align: center;
+                font-size:50px;
+                margin-top:60px;
+                padding-top:60px;
+                font-weight:bold;
+                border-radius:8px;
+                font-family:serif;
+                color:snow;
+            }
+
+            .section-title {
+                font-size: 20px;
+            }
+
+
+            /*Tranquil and 壮大な連峰の設定*/
+
+            .recommendation {
+               width: 100%;
+               margin: 0 auto;
+               border-radius:8px;
+            }
+            .recommendation-content {
+                background-color: skyblue;
+                padding: 12px;
+                color:royalblue;
+                font:600,bold,arial;
+                font-weight:bold;
+                border-radius:8px;
+            }
+
+            .recommendation-title {
+                color:steelblue;
+                margin: 0 0 8px;
+                outline-width:medium;
+             }
+
+            /*「グルメ時代の産物」の設定*/
+            .section-title {
+                color:firebrick;
+                font-family:Arial;
+                font-weight:bold;
+                font-size:60px;
+                margin-top:50px;
+            }
+
+            /*紹介カードの設定*/
+            .card {
+                background-color:lemonchiffon;
+                border-radius:8px;
+            }
+
+            /*紹介カードの文字設定*/
+            .card-title {
+                 color: olive;
+                 padding-top:40px;
+             }
+
+            /*紹介カードコメントの設定*/
+            .card-text{
+                color:tomato;
+                font-weight:500;
+                font-family:Arial;
+
+            }
+            .thumb {
+                background-color: wheat;
+                color:black;
+                width: 100%;
+            }
+
+            
+            /*フッターの設定*/
+            .site-footer {
+                background-color:orange;
+                border-radius:8px;
+                margin:20px;
+            }
+            /*フッターの文字設定*/
+            .site-footer-small {
+                color: peru;
+                text-align:left;
+                font-weight:bold;
+            }
+
+            .Reload-button {
+                tab-size: 100px;
+            }
+
+            /*紹介写真の設定*/
+            .picture{
+                opacity:0;
+                transition:2s;
+                border-radius:8px;
+                display:inline-flex;
+                padding-bottom:45px;
+            }
+            .picture.show{
+                opacity:1;
+            }
+
+
+            .lead {
+                font: 120px;
+            }
+
+        /*拡大表示（ライトボックス）の設定*/
+        .picture {
+            cursor: zoom-in;
+        }
+
+        .lightbox {
+            position: fixed;
+            inset: 0;
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(0, 0, 0, 0.9);
+            cursor: zoom-out;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s, visibility 0.3s;
+        }
+
+            .lightbox.open {
+                opacity: 1;
+                visibility: visible;
+            }
+
+            .lightbox img {
+                max-width: 95vw;
+                max-height: 95vh;
+                width: auto;
+                height: auto;
+                object-fit: contain; /* 縦横比を保ったまま画面に収める */
+                border-radius: 8px;
+            }
+
+        body.no-scroll {
+            overflow: hidden; /* 表示中は背景がスクロールしないようにする */
+        }
+        .test-button{
+            tab-size:45;
+            color:gold;
+        }
+    </style>
+
+
+</head>
+
+<body>
+    <header class="site-header">
+        <h1 class="brand">旅テロ＆飯テロ</h1>
+        <ul class="site-nav">
+            <ul class="nav-link">
+                <li><a href="Toyama%20prefecture%20vol%20landscape.html" class="nav-link nav-confirm" data-name="Landscape">Landscape</a></li>
+                <li><a href="Toyama%20prefecture.html" class="nav-link nav-confirm" data-name="Foods">Foods</a></li>
+                <li><a href="vol%20Dessert.html" class="nav-link" data-name="Dessert">Dessert</a></li>
+            </ul>
+</ul>
+    </header>
+
+    <main class="container">
+        <section class="hero">
+            <p class="lead center">飯と風景で伝える北陸生活<br />～Tranquil landscape and cuisine～ </p>
+            <div class="recommendation">
+                <div class="recommendation-content">
+                    <h3 class="recommendation-title"></h3>
+                    <img class="picture" src="きときと刺身.JPEG" width="750" height=600 alt="刺身" />
+                    <p class="explain">壮大な立山連峰と静寂な富山港</p>
+                </div>
+                <section class="Food-EX">
+                    <article class="card ib">
+                        <h3 class="card-title">麻婆豆腐（手作り版）</h3>
+                        <img class="picture" src="麻婆豆腐.JPEG" width="500" height=400 alt="麻婆豆腐" />
+                        <p class="card-text">長ネギとニラを豊富に使ったオイリーな麻婆豆腐</p>
+                    </article>
+                    <article class="card ib">
+                        <h3 class="card-title">青椒肉絲（手作り版）</h3>
+                        <img class="picture" src="青椒肉絲1.jpg" width="500" height=400 alt="青椒肉絲" />
+                        <p class="card-text">筍とニンニクを加えたスタミナ青椒肉絲</p>
+                    </article>
+
+                    <!--ビックマック-->
+                    <article class="card ib">
+                        <h3 class="card-title">深夜のビックマック</h3>
+                        <img class="picture" src="images/Bigmac.JPEG" width="500" height="500" alt="ビックマック" />
+   
+                    </article>
+
+                    <!--味噌ラーメン-->
+                    <article class="card ib">
+                        <h3 class="card-title">サービスエリアの味噌ラーメン</h3>
+                        <img class="picture" src="misolamen.JPEG" width="500" height="400" alt="サービスエリアの味噌ラーメン" />
+        
+                    </article>
+
+                    <!--ぶぶかlevel5億-->
+                    <article class="card ib">
+                        <h3 class="card-title">ぶぶかlevel５億</h3>
+                        <img class="picture" src="Bubuka25.JPEG" width="450" height="400" alt="ぶぶかlevel5億" />
+                        <img class="picture" src="bubuka.JPEG" width="450" height="400" />
+                
+                    </article>
+
+                    <!--レモン塩ラーメン-->
+                    <article class="card ib">
+                        <h3 class="card-title">レモン塩ラーメン(南条SA）</h3>
+                        <img class="picture" src="Lemon lamen.JPEG" width="500" height=400 alt="レモン塩ラーメン" />
+                       
+                     </article>
+                    <!--ヌードルハーツ-->
+                    <article class="card ib">
+                        <h3 class="card-title">Noodle harts (ガーリック麺）</h3>
+                        <img class="picture" src="noodle harts 3.JPEG" width="500" height=400 />
+                        
+                    </article>
+
+                    <!--はじめや-->
+                    <article class="card ib">
+                        <h3 class="card-title">はじめや（家系ラーメン）</h3>
+                        <img class="picture" src="Haizimeya2.JPEG" width="500" height="400" />
+
+                    </article>
+
+                    <!--氷見うどん-->
+                    <article class="card ib">
+                        <h3 class="card-title">氷見うどん（KOKO黒部）</h3>
+                        <img class="picture" src="himiudon.JPEG" width="500" height="400" alt="氷見うどん" />
+
+                    </article>
+
+                    <!--きときと寿司-->
+                    <article class="card ib">
+                        <h3 class="card-title">きときと寿司</h3>
+                        <img class="picture" src="Tuna.JPEG" width="450" height="400" />
+                        <img class="picture" src="Shrinmp.JPEG" width="450" height="400" />
+
+                    </article>
+
+                    <!--揚げ出し豆腐-->
+                    <article class="card ib">
+                        <h3 class="card-title">揚げ出し豆腐（手作り版）</h3>
+                        <img class="picture" src="Fliedtohu2.JPEG" width="500" height="400" />
+
+                    </article>
+
+                    <!--焼肉-->
+                    <article class="card ib">
+                        <h3 class="card-title">労働後の焼肉（牛角 魚津店）</h3>
+                        <img class="picture" src="yakiniku2.JPEG" width="500" height="400" />
+                        <img class="picture" src="yakiniku.JPEG" width="500" height="400" />
+                    </article>
+
+                    <!--鶏ちゃん（ひるがの高原SA-->
+                    <article class="card ib">
+                        <h3 class="card-title">鶏ちゃん（ひるがの高原SA）</h3>
+                        <img class="picture" src="keichan.JPEG" width="500" height="400" />
+
+                    </article>
+
+                    <!--醤油ラーメンとふぐの天ぷら-->
+                    <article class="card ib">
+                        <h3 class="card-title">醤油ラーメンとふぐの天ぷら（和倉温泉）</h3>
+                        <img class="picture" src="wakura.JPEG" width="500" height="400" />
+                    </article>
+
+                    <!--Plantのアップルパイ-->
+                    <article class="card ib">
+                        <h3 class="card-title">Plantのアップルパイ</h3>
+                        <img class="picture" src="Applepiecut.JPEG" width="400" height="400" />
+                        <img class="picture" src="applepie79.JPEG" width="400" height="400" />
+                    </article>
+
+
+                </section>
+
+                <!--山岡屋-->
+                <aside class="appendex">
+                    <article class="card ib">
+                        <h3 class="card-title">山岡屋</h3>
+                        <img class="picture" src="yamaokaya.JPEG" width="500" height="400" />
+                        <img class="picture" src="yamaokaya2.JPEG" width="500" height="400" />
+                        <img class="picture" src="yamaokaya34.JPEG" width="500" height="400" />
+
+                    </article>
+
+                    <!--オレンジゼリー（手作り版）-->
+                    <article class="card ib">
+                        <h3 class="card-title">オレンジゼリー（手作り版）</h3>
+                        <img class="picture" src="Jelly.JPEG" width="500" height="500" />
+                        <img class="picture" src="Jelly2.JPEG" width="500" height="500" />
+                    </article>
+
+                    <!--皇居外苑どらやき-->
+                    <article class="card ib">
+                        <h3 class="card-title">皇居外苑どらやき</h3>
+                        <img class="picture" src="dorayaki.JPEG" width="400" height="400" />
+                        <img class="picture" src="dorayaki2.JPEG" width="400" height="400" />
+                    </article>
+                </aside>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <p class="site-footer-small">どう？苦しい？深夜においしいごはんを食べちゃおう！タレあります！</p>
+    </footer>
+
+    <div class="Reload-button">
+        <input type="button" value="Reload" onclick="location.reload()" />
+    </div>
+
+    <div class="test-button">
+        <input type="button" value="きときと" onclick="alert('いいの？食べないの？？？？')" />
+    </div>
+
+    <script>
+function myFunk() {
+                    alert("いいの？食べないの？？？？");
+                    return false;
+}
+
+    </script>
+
+    <!--アニメーション設定-->
+    <script class="test3">
+                        const targetElement=document.querySelectorAll(".picture");
+                        console.log("画面の高さ",window.innerHeight)
+                        document.addEventListener("scroll",function(){
+                            for(let i=0;i<targetElement.length;i++){
+                            const getElementDistance=targetElement[i].
+                            getBoundingClientRect().top+targetElement[i].clientHeight*.6
+                            if(i===1){
+                                console.log(getElementDistance)
+                            }
+                            if(window.innerHeight>getElementDistance){
+                                targetElement[i].classList.add("show");
+                            }
+                            }
+                            })
+
+    </script>
+
+    <script>
+(function () {
+                    const header = document.querySelector(".site-header");
+                    const images = [
+                        "images/E7.jpg",
+                        "アルペンルート１.JPEG"
+                    ];
+                    const interval = 4000;
+
+                    const layers = images.map(function (src, i) {
+                        const div = document.createElement("div");
+                        div.className = "header-bg" + (i === 0 ? " active" : "");
+                        div.style.backgroundImage = 'url("' + src + '")';
+                        header.prepend(div);
+                        return div;
+                    });
+
+                    images.forEach(function (src) { new Image().src = src; });
+
+                    let current = 0;
+                    setInterval(function () {
+                        layers[current].classList.remove("active");
+                        current = (current + 1) % layers.length;
+                        layers[current].classList.add("active");
+                    }, interval);
+})();
+    </script>
+
+    <!--画像の単独表示設定-->
+    <script>
+(function () {
+                            // 拡大表示用のレイヤーを1つだけ作成
+                            const overlay = document.createElement("div");
+                            overlay.className = "lightbox";
+                            overlay.setAttribute("role", "dialog");
+                            overlay.setAttribute("aria-modal", "true");
+
+                            const bigImg = document.createElement("img");
+                            overlay.appendChild(bigImg);
+                            document.body.appendChild(overlay);
+
+                            function openBox(img) {
+                                bigImg.src = img.currentSrc || img.src;
+                                bigImg.alt = img.alt || "";
+                                overlay.classList.add("open");
+                                document.body.classList.add("no-scroll");
+                            }
+
+                            function closeBox() {
+                                overlay.classList.remove("open");
+                                document.body.classList.remove("no-scroll");
+                            }
+
+                            // .picture の画像をタップしたら拡大表示
+                            document.querySelectorAll(".picture").forEach(function (img) {
+                                img.addEventListener("click", function () {
+                                    openBox(img);
+                                });
+                            });
+
+                            // 画面のどこをタップしても閉じる
+                            overlay.addEventListener("click", closeBox);
+
+                            // Escキーでも閉じる
+                            document.addEventListener("keydown", function (e) {
+                                if (e.key === "Escape") closeBox();
+                            });
+})();
+
+    </script>
+
+    <script>
+document.querySelectorAll(".nav-confirm").forEach(function (link) {
+                    link.addEventListener("click", function (e) {
+                        const ok = confirm(link.dataset.name + " のページに移動しますか？");
+                        if (!ok) {
+                            e.preventDefault(); // キャンセルなら移動しない
+                        }
+                    });
+});
+    </script>
+
+</body>
+</html>
