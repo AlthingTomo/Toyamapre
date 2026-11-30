@@ -1,232 +1,157 @@
 ﻿<!DOCTYPE html>
 
-<html lang="ja" xmlns="http://www.w3.org/1999/xhtml">
+<html lang="ja">
 
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1.0" />
     <title>appendix-dessert</title>
-</head>
-<body>
-    <header class="header">
-        <h1 class="header-title">旅テロ＆飯テロ</h1>
-        <div class="header-right">
-            <a href="Toyama%20prefecture.html" class="logo-link">
-                <img class="logo" src="Sweet spot.png" />
-                <img class="logo" src="Gum.png" />
-                <img class="logo" src="cokeandsider.png" />
-                <img class="logo" src="piza.png" />
-                <img class="logo" src="akihabara.png" />
-                <img class="logo" src="donut.png" />
-                <img class="logo" src="game.png" />
-            </a>
-            <button class="menu-btn" id="menuBtn" aria-label="メニューを開く" aria-expanded="false">
-                <span></span><span></span><span></span>
-            </button>
-        </div>
-    </header>
-
-    <!--全画面メニュー-->
-    <nav class="menu" id="menu">
-        <a href="Toyama%20prefecture%20vol%20landscape.html">Landscape</a>
-        <a href="Toyama%20prefecture.html">Food</a>
-        <a href="vol%20Dessert.html">Dessert</a>
-    </nav>
-
-    <div class="Peach">
-        <img class="picture-1" src="Ankipan.jpeg" />
-    </div>
-
-    <main class="main">
-        <article class="article-EX">
-            <img class="picture" src="retoropudding.jpeg" width="500" height="500" />
-            <div class="picture-text">
-                <h2 class="picture-title">E PRONTO(大井町TRACKS)</h2>
-                <p class="picture-sentence">固めプリンザクザクキャラメル</p>
-            </div>
-        </article>
-        <article class="article-EX">
-            <img class="picture" src="strawbelly.jpeg" width="500" height="500" />
-            <div class="picture-text">
-                <h2 class="picture-title">パティスリーQBG</h2>
-            </div>
-        </article>
-
-        <article class="article-EX">
-            <img class="picture" src="choco.jpeg" width="500" height="500" />
-            <div class="picture-text">
-               <h2 class="picture-title">プチ・フルール（新横浜駅）</h2>
-            </div>
-           
-        </article>
-        <article class="article-EX">
-            <img class="picture" src="Franbowers.jpeg" width="500" height="500" />
-            <div class="picture-text">
-                <h2 class="picture-title">プチ・フルール（新横浜駅）</h2>
-                <p class="picture-sentence">フランボワーズ</p>
-             </div>
-        </article>
-        <article class="article-EX">
-            <img class="picture" src="ichigokurowasan.jpeg" width="500" height="500" />
-            <div class="picture-text">
-                <h2 class="picture-title">ストロベリークロワッサン</h2>
-                <p class="picture-sentence">湯布院温泉</p>
-            </div>
-        </article>
-        <article class="article-EX">
-            <img class="picture" src="kasutera.jpeg" width="500" height="500" />
-            <div class="picture-text">
-                <h2 class="picture-title">長崎カステラ（Suicaペンギンコラボ）</h2>
-                <p class="picture-sentence">文明堂</p>
-            </div>
-        </article>
-        <article class="article-EX">
-            <img class="picture" src="rarecheese.jpeg" width="500" height="500" />
-            <div class="picture-text">
-                <h2 class="picture-title">プチ・フルール（新横浜駅）</h2>
-                <p class="picture-sentence">レアチーズ</p>
-            </div>
-            
-        </article>
-        <article class="article-EX">
-            <img class="picture" src="Suicapen.jpeg" width="500" height="500" />
-            <div class="picture-text">
-                <h2 class="picture-title">Suicaペンギンチョコレートケーキ</h2>
-                <p class="picture-sentence">ホテルメトロポリタン池袋</p>
-            </div>
-        </article>
-        <article class="article-EX">
-            <img class="picture" src="Peach.jpeg" width="500" height="500" />
-            <div class="picture-text">
-                <h2 class="picture-title">桃のショートケーキとアイスティー</h2>
-            </div>
-        </article>
-        <article class="article-EX">
-            <img class="picture" src="Zahatolete.jpeg" width="500" height="500" />
-            <div class="picture-text">
-                <h2 class="picture-title">ザッハトルテ</h2>
-                <p class="picture-sentence">DEMEL 新宿高島屋</p>
-            </div>
-        </article>
-    </main>
 
     <style>
+        /* =========================================================
+           変数（余白・文字サイズ・画像サイズをここで一括管理）
+           画面ごとに変えたい値は、メディアクエリの中で上書きする
+           ========================================================= */
+        :root {
+            --fs-title: clamp(16px, 3.6vw, 40px);
+            --fs-picture-title: clamp(18px, 2.8vw, 32px);
+            --fs-text: clamp(15px, 2vw, 22px);
+            --fs-menu: clamp(26px, 4vw, 36px);
+            --space-s: clamp(8px, 1.2vw, 12px);
+            --space-m: clamp(12px, 2vw, 24px);
+            --space-l: clamp(20px, 4vw, 48px);
+            --main-pad: 12px; /* 写真エリア外側の余白 */
+            --card-pad: 16px; /* 写真カード内側の余白 */
+            --peach-pad: 20px; /* 暗記パンの写真の周りの余白 */
+
+            --logo-h: 80px; /* ロゴ（正方形）の大きさ */
+            /* 全画像共通のサイズ（幅と縦横比） */
+            --img-w: min(500px, 45vw);
+            --img-ratio: 5 / 4;
+        }
+
+        /* =========================================================
+           全体設定
+           ========================================================= */
+        * {
+            box-sizing: border-box;
+        }
+
         html, body {
             margin: 0;
-            background-image: url("tilebackground.png");
-            background-attachment: fixed; /* スクロールしても背景を固定 */
         }
 
         body {
             min-height: 100vh;
         }
 
-        /*ヘッダー部分*/
+            /* 背景タイル：iOSでも崩れないよう、固定の疑似要素で表示（タイル状に繰り返す） */
+            body::before {
+                content: "";
+                position: fixed;
+                inset: 0;
+                z-index: -1;
+                background-image: url("tilebackground.png");
+            }
+
+            body.no-scroll {
+                overflow: hidden;
+            }
+
+        /* =========================================================
+           ヘッダー部分
+           ========================================================= */
         .header {
-            flex: 0 0 auto;
             display: flex;
             justify-content: space-between; /* 左右に振り分け */
             align-items: center;
-            padding: 10px 16px;
+            gap: var(--space-s);
+            padding: var(--space-s) var(--space-m);
             background: rgba(255, 255, 255, 0.85);
         }
 
         .header-right {
             display: flex;
             align-items: center;
-            gap: 16px;
+            gap: var(--space-m);
         }
 
         /*ヘッダータイトルの設定*/
         .header-title {
-            margin: 0; /* h1の余白を消す */
+            margin: 0;
             font-family: 'Times New Roman', Times, serif;
             color: #c8a94a;
-            font-size: 40px;
+            font-size: var(--fs-title);
             font-weight: 800;
         }
 
         /*画面上部ロゴ設定*/
         .logo-link {
             display: flex;
+            gap: calc(var(--logo-h) / 8);
             line-height: 0; /* 画像の下にできる細い隙間を消す */
-            gap: 10px;
         }
 
+        /* ロゴもすべて同じ大きさ（正方形の枠に全体を収める） */
         .logo {
-            height: 80px; /* ロゴの高さ。幅は自動で比率が保たれる */
-            width: auto;
             display: block;
+            width: var(--logo-h);
+            height: var(--logo-h);
+            object-fit: contain;
             border-radius: 8px;
         }
-        /*写真エリア：1行ずつ縦に並べる*/
-        .main {
-            display: flex;
-            flex-direction: column;
-            gap: 24px;
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 12px;
-            box-sizing: border-box;
-        }
 
-        /*一番上の桃の写真：ヘッダーより下を全画面*/
+        /* =========================================================
+           一番上の暗記パンの写真：ヘッダーより下を全画面
+           （他の写真と違い、元の大きさ・元の縦横比で表示する）
+           ヘッダーの高さ --header-h は、下のスクリプトが自動で測って設定する
+           ========================================================= */
         .Peach {
-            width: 100%;
-            max-height: calc(100dvh - var(--header-h, 100px));
-            background-color: rgba(250, 250, 210, 0.55);
             display: flex;
             justify-content: center;
             align-items: flex-start;
-            padding: 20px; /* 写真の周りの余白（margin の代わり） */
-            box-sizing: border-box; /* padding を高さ・幅の中に含める */
+            width: 100%;
+            max-height: calc(100vh - var(--header-h, 100px)); /* 古いブラウザ用 */
+            max-height: calc(100dvh - var(--header-h, 100px));
+            padding: var(--peach-pad); /* 写真の周りの余白 */
+            background-color: rgba(250, 250, 210, 0.55);
             overflow: hidden;
         }
 
         .picture-1 {
             display: block;
             max-width: 100%;
-            max-height: calc(100dvh - var(--header-h, 100px) - 40px); /* 上下の padding 20px×2 を引く */
+            /* 上下の余白（--peach-pad × 2）を引いて、画面内にぴったり収める */
+            max-height: calc(100vh - var(--header-h, 100px) - var(--peach-pad) * 2);
+            max-height: calc(100dvh - var(--header-h, 100px) - var(--peach-pad) * 2);
             width: auto;
             height: auto;
-            border-radius: 8px;
             margin: 0;
+            border-radius: 8px;
             opacity: 0.9;
         }
 
-        .picture-text {
-            flex: 1; /* 画像の残りの幅いっぱいに広げる */
-            text-align: left; /* left（左揃え）/ center（中央）/ right（右揃え） */
-            padding: 0 24px; /* 左右の余白 */
-            align-self:center; /* 上揃え（center で中央、flex-end で下揃え） */
-        }
-        
-
-        .picture-title {
-            margin: 0;
-            font-family: 'Times New Roman', Times, serif;
-            font-size: 28px;
-            color: #c8a94a;
-            text-align:center;
+        /* =========================================================
+           写真エリア：1つずつ縦に並べる
+           ========================================================= */
+        .main {
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-m);
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: var(--main-pad);
         }
 
-        .picture-sentence {
-            margin: 0;
-            font-size: 20px;
-            line-height: 1.8;
-            font-family: 'Times New Roman', Times, serif;
-            text-align:center;
-            font-weight:bold;
-        }
         /*1つのまとまり：左に画像、右にコメント*/
         .article-EX {
-            display:flex;
+            display: flex;
             align-items: center;
-            gap: 24px;
+            gap: var(--space-m);
             margin: 0;
+            padding: var(--card-pad);
             background: rgba(255, 255, 255, 0.85);
             border-radius: 8px;
-            padding: 16px;
         }
 
             /*偶数番目だけ左右を逆にする*/
@@ -243,12 +168,42 @@
                 text-align: right;
             }
 
+        .picture-text {
+            flex: 1 1 0;
+            min-width: 0;
+            padding: 0 var(--space-m);
+            align-self: center;
+        }
+
+        .picture-title {
+            margin: 0;
+            font-family: 'Times New Roman', Times, serif;
+            font-size: var(--fs-picture-title);
+            color: #c8a94a;
+            text-align: center;
+        }
+
+        .picture-sentence {
+            margin: 0;
+            font-size: var(--fs-text);
+            line-height: 1.8;
+            font-family: 'Times New Roman', Times, serif;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        /* 写真：すべて同じ大きさ（幅は --img-w、縦横比は --img-ratio）
+           縦横比が違う写真は、はみ出た部分を中央基準でトリミングして揃える */
         .picture {
-            flex: 0 0 50%;
-            width: 50%;
+            flex: 0 0 var(--img-w);
+            width: var(--img-w);
+            max-width: 100%;
             height: auto;
+            aspect-ratio: var(--img-ratio);
+            object-fit: cover;
+            object-position: center;
             border-radius: 8px;
-            align-items: center;
+            cursor: zoom-in;
             opacity: 0; /* 最初は透明 */
             transform: translateY(30px); /* 少し下から */
             transition: opacity 1.5s, transform 1.5s;
@@ -258,134 +213,10 @@
                 opacity: 1;
                 transform: translateY(0);
             }
-       
-        .comment {
-            flex: 1;
-            margin: 0;
-            font-size: 20px;
-            line-height: 1.8;
-            font-family: 'Times New Roman', Times, serif;
-        }
 
-        /*メディアクエリ設定*/
-
-        /* ===== タブレット（768px〜1024px） ===== */
-        @media (max-width: 1024px) {
-            .header {
-                padding: 8px 12px;
-            }
-
-            .header-title {
-                font-size: 30px;
-            }
-
-            .logo {
-                height: 56px; /* 80px → 56px */
-            }
-
-            .logo-link {
-                gap: 6px;
-            }
-
-            .header-right {
-                gap: 12px;
-            }
-
-            .main {
-                max-width: 900px;
-                gap: 20px;
-            }
-
-            .article-EX {
-                gap: 16px;
-                padding: 12px;
-            }
-
-            .comment {
-                font-size: 18px;
-            }
-
-            .menu a {
-                font-size: 30px;
-            }
-        }
-
-        /* ===== スマートフォン（767px以下） ===== */
-        @media (max-width: 767px) {
-            .header {
-                flex-wrap: wrap; /* 入りきらないときは折り返す */
-                padding: 8px 10px;
-                gap: 6px;
-            }
-
-            .header-title {
-                font-size: 20px;
-            }
-
-            .header-right {
-                gap: 8px;
-                margin-left: auto; /* 右寄せを保つ */
-            }
-
-            .logo {
-                height: 32px; /* 5枚が収まる大きさ */
-                border-radius: 4px;
-            }
-
-            .logo-link {
-                gap: 4px;
-            }
-
-            .menu-btn {
-                width: 34px;
-            }
-
-            .main {
-                padding: 8px;
-                gap: 16px;
-            }
-
-
-            /* 画像とコメントを縦並びにする */
-            .article-EX,
-            .article-EX:nth-of-type(even) {
-                flex-direction: column;
-                gap: 10px;
-                padding: 10px;
-            }
-
-            .picture {
-                flex: 0 0 auto;
-                width: 100%;
-            }
-
-            .comment {
-                font-size: 16px;
-                line-height: 1.7;
-            }
-
-            .menu {
-                gap: 24px;
-            }
-
-                .menu a {
-                    font-size: 26px;
-                    letter-spacing: 0.15em;
-                }
-        }
-
-        /* ===== 小さいスマートフォン（400px以下） ===== */
-        @media (max-width: 400px) {
-            .header-title {
-                font-size: 16px;
-            }
-
-            .logo {
-                height: 26px;
-            }
-        }
-
-        /*ハンバーガーボタン*/
+        /* =========================================================
+           ハンバーガーボタン
+           ========================================================= */
         .menu-btn {
             width: 40px;
             height: 30px;
@@ -432,7 +263,9 @@
                 transform: rotate(-45deg);
             }
 
-        /*全画面メニュー*/
+        /* =========================================================
+           全画面メニュー
+           ========================================================= */
         .menu {
             position: fixed;
             inset: 0;
@@ -441,7 +274,7 @@
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            gap: 30px;
+            gap: var(--space-l);
             opacity: 0;
             visibility: hidden;
             transition: opacity 0.4s, visibility 0.4s;
@@ -455,7 +288,7 @@
 
             .menu a {
                 color: #c8a94a;
-                font-size: 36px;
+                font-size: var(--fs-menu);
                 letter-spacing: 0.2em;
                 text-decoration: none;
                 font-family: 'Times New Roman', Times, serif;
@@ -465,27 +298,21 @@
                     color: darkgreen;
                 }
 
-        body.no-scroll {
-            overflow: hidden;
-        }
-
-        /*ライトボックスの設定*/
-        .picture {
-            cursor: zoom-in;
-        }
-
+        /* =========================================================
+           ライトボックス（拡大表示）
+           ========================================================= */
         .lightbox {
             position: fixed;
             inset: 0;
-            z-index: 1000;
+            z-index: 1200;
             display: flex;
             align-items: center;
             justify-content: center;
-            background: rgba(0,0,0,0.9);
+            background: rgba(0, 0, 0, 0.9);
             cursor: zoom-out;
             opacity: 0;
             visibility: hidden;
-            transition: opacity 0.3s,visibility 0.3s;
+            transition: opacity 0.3s, visibility 0.3s;
         }
 
             .lightbox.open {
@@ -502,99 +329,305 @@
                 border-radius: 8px;
             }
 
-        body.no-scroll {
-            overflow: hidden;
+        /* =========================================================
+           メディアクエリ
+           ========================================================= */
+
+        /* ---- ワイドPC（1400px以上） ---- */
+        @media (min-width: 1400px) {
+            .main {
+                max-width: 1300px;
+            }
+        }
+
+        /* ---- タブレット（768px〜1024px） ---- */
+        @media (max-width: 1024px) {
+            :root {
+                --logo-h: 56px;
+                --main-pad: 12px;
+                --card-pad: 12px;
+                --peach-pad: 16px;
+            }
+
+            .main {
+                max-width: 900px;
+            }
+        }
+
+        /* ---- スマートフォン（767px以下）：画像とコメントを縦並び1列に ---- */
+        @media (max-width: 767px) {
+            :root {
+                --logo-h: 32px; /* 7個が収まる大きさ */
+                --main-pad: 8px;
+                --card-pad: 10px;
+                --peach-pad: 10px;
+            }
+
+            .header {
+                flex-wrap: wrap; /* 入りきらないときは折り返す */
+            }
+
+            .header-right {
+                gap: var(--space-s);
+                margin-left: auto; /* 右寄せを保つ */
+            }
+
+            .logo {
+                border-radius: 4px;
+            }
+
+            .menu-btn {
+                width: 34px;
+            }
+
+            /* 画像とコメントを縦並びにする（偶数番目も同じ向きにする） */
+            .article-EX,
+            .article-EX:nth-of-type(even) {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            /* 縦並びでは flex-basis が高さになるため、基準を自動に戻す */
+            .picture {
+                flex: 0 0 auto;
+                width: 100%;
+            }
+
+            .picture-text {
+                flex: 0 0 auto;
+                width: 100%;
+                padding: 0;
+            }
+
+            .article-EX:nth-of-type(odd) .picture-text,
+            .article-EX:nth-of-type(even) .picture-text {
+                text-align: center;
+            }
+
+            .menu a {
+                letter-spacing: 0.15em;
+            }
+        }
+
+        /* ---- 小さいスマートフォン（400px以下） ---- */
+        @media (max-width: 400px) {
+            :root {
+                --logo-h: 26px;
+            }
+        }
+
+        /* ---- スマホの横向き（高さが低い画面） ---- */
+        @media (max-height: 500px) and (orientation: landscape) {
+            :root {
+                --peach-pad: 8px;
+            }
+
+            .menu {
+                gap: 12px;
+            }
+
+                .menu a {
+                    font-size: 22px;
+                }
         }
     </style>
+</head>
+<body>
+    <header class="header">
+        <h1 class="header-title">旅テロ＆飯テロ</h1>
+        <div class="header-right">
+            <a href="Toyama%20prefecture.html" class="logo-link" aria-label="Foodsページへ">
+                <img class="logo" src="Sweet spot.png" alt="" />
+                <img class="logo" src="Gum.png" alt="" />
+                <img class="logo" src="cokeandsider.png" alt="" />
+                <img class="logo" src="piza.png" alt="" />
+                <img class="logo" src="akihabara.png" alt="" />
+                <img class="logo" src="donut.png" alt="" />
+                <img class="logo" src="game.png" alt="" />
+            </a>
+            <button class="menu-btn" id="menuBtn" aria-label="メニューを開く" aria-expanded="false">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </header>
 
+    <!--全画面メニュー-->
+    <nav class="menu" id="menu">
+        <a href="Toyama%20prefecture%20vol%20landscape.html">Landscape</a>
+        <a href="Toyama%20prefecture.html">Food</a>
+        <a href="vol%20Dessert.html">Dessert</a>
+    </nav>
+
+    <div class="Peach">
+        <img class="picture-1" src="Ankipan.jpeg" alt="暗記パン" />
+    </div>
+
+    <main class="main">
+        <article class="article-EX">
+            <img class="picture" src="retoropudding.jpeg" width="500" height="400" alt="固めプリンザクザクキャラメル" loading="lazy" />
+            <div class="picture-text">
+                <h2 class="picture-title">E PRONTO(大井町TRACKS)</h2>
+                <p class="picture-sentence">固めプリンザクザクキャラメル</p>
+            </div>
+        </article>
+        <article class="article-EX">
+            <img class="picture" src="strawbelly.jpeg" width="500" height="400" alt="パティスリーQBG" loading="lazy" />
+            <div class="picture-text">
+                <h2 class="picture-title">パティスリーQBG</h2>
+            </div>
+        </article>
+
+        <article class="article-EX">
+            <img class="picture" src="choco.jpeg" width="500" height="400" alt="プチ・フルール" loading="lazy" />
+            <div class="picture-text">
+                <h2 class="picture-title">プチ・フルール（新横浜駅）</h2>
+            </div>
+        </article>
+        <article class="article-EX">
+            <img class="picture" src="Franbowers.jpeg" width="500" height="400" alt="フランボワーズ" loading="lazy" />
+            <div class="picture-text">
+                <h2 class="picture-title">プチ・フルール（新横浜駅）</h2>
+                <p class="picture-sentence">フランボワーズ</p>
+            </div>
+        </article>
+        <article class="article-EX">
+            <img class="picture" src="ichigokurowasan.jpeg" width="500" height="400" alt="ストロベリークロワッサン" loading="lazy" />
+            <div class="picture-text">
+                <h2 class="picture-title">ストロベリークロワッサン</h2>
+                <p class="picture-sentence">湯布院温泉</p>
+            </div>
+        </article>
+        <article class="article-EX">
+            <img class="picture" src="kasutera.jpeg" width="500" height="400" alt="長崎カステラ" loading="lazy" />
+            <div class="picture-text">
+                <h2 class="picture-title">長崎カステラ（Suicaペンギンコラボ）</h2>
+                <p class="picture-sentence">文明堂</p>
+            </div>
+        </article>
+        <article class="article-EX">
+            <img class="picture" src="rarecheese.jpeg" width="500" height="400" alt="レアチーズ" loading="lazy" />
+            <div class="picture-text">
+                <h2 class="picture-title">プチ・フルール（新横浜駅）</h2>
+                <p class="picture-sentence">レアチーズ</p>
+            </div>
+        </article>
+        <article class="article-EX">
+            <img class="picture" src="Suicapen.jpeg" width="500" height="400" alt="Suicaペンギンチョコレートケーキ" loading="lazy" />
+            <div class="picture-text">
+                <h2 class="picture-title">Suicaペンギンチョコレートケーキ</h2>
+                <p class="picture-sentence">ホテルメトロポリタン池袋</p>
+            </div>
+        </article>
+        <article class="article-EX">
+            <img class="picture" src="Peach.jpeg" width="500" height="400" alt="桃のショートケーキとアイスティー" loading="lazy" />
+            <div class="picture-text">
+                <h2 class="picture-title">桃のショートケーキとアイスティー</h2>
+            </div>
+        </article>
+        <article class="article-EX">
+            <img class="picture" src="Zahatolete.jpeg" width="500" height="400" alt="ザッハトルテ" loading="lazy" />
+            <div class="picture-text">
+                <h2 class="picture-title">ザッハトルテ</h2>
+                <p class="picture-sentence">DEMEL 新宿高島屋</p>
+            </div>
+        </article>
+    </main>
+
+    <!--メニューの開閉-->
     <script>
-                                                const btn = document.getElementById("menuBtn");
-                                                const menu = document.getElementById("menu");
+                const btn = document.getElementById("menuBtn");
+                const menu = document.getElementById("menu");
 
-                                                function toggleMenu() {
-                                                    const isOpen = menu.classList.toggle("open");
-                                                    btn.classList.toggle("open", isOpen);
-                                                    document.body.classList.toggle("no-scroll", isOpen);
-                                                    btn.setAttribute("aria-expanded", isOpen);
-                                                }
+                function toggleMenu() {
+                    const isOpen = menu.classList.toggle("open");
+                    btn.classList.toggle("open", isOpen);
+                    document.body.classList.toggle("no-scroll", isOpen);
+                    btn.setAttribute("aria-expanded", isOpen);
+                }
 
-                                                // ボタンを押したら開閉
-                                                btn.addEventListener("click", toggleMenu);
+                // ボタンを押したら開閉
+                btn.addEventListener("click", toggleMenu);
 
-                                                // Escキーで閉じる
-                                                document.addEventListener("keydown", function (e) {
-                                                    if (e.key === "Escape" && menu.classList.contains("open")) toggleMenu();
-                                                });
+                // Escキーで閉じる
+                document.addEventListener("keydown", function (e) {
+                    if (e.key === "Escape" && menu.classList.contains("open")) toggleMenu();
+                });
     </script>
+
     <!--画像の単独表示設定-->
     <script>
-(function () {
-                                                                            // 拡大表示用のレイヤーを1つだけ作成
-                                                                            const overlay = document.createElement("div");
-                                                                            overlay.className = "lightbox";
-                                                                            overlay.setAttribute("role", "dialog");
-                                                                            overlay.setAttribute("aria-modal", "true");
+                (function () {
+                    // 拡大表示用のレイヤーを1つだけ作成
+                    const overlay = document.createElement("div");
+                    overlay.className = "lightbox";
+                    overlay.setAttribute("role", "dialog");
+                    overlay.setAttribute("aria-modal", "true");
 
-                                                                            const bigImg = document.createElement("img");
-                                                                            overlay.appendChild(bigImg);
-                                                                            document.body.appendChild(overlay);
+                    const bigImg = document.createElement("img");
+                    overlay.appendChild(bigImg);
+                    document.body.appendChild(overlay);
 
-                                                                            function openBox(img) {
-                                                                                bigImg.src = img.currentSrc || img.src;
-                                                                                bigImg.alt = img.alt || "";
-                                                                                overlay.classList.add("open");
-                                                                                document.body.classList.add("no-scroll");
-                                                                            }
+                    function openBox(img) {
+                        bigImg.src = img.currentSrc || img.src;
+                        bigImg.alt = img.alt || "";
+                        overlay.classList.add("open");
+                        document.body.classList.add("no-scroll");
+                    }
 
-                                                                            function closeBox() {
-                                                                                overlay.classList.remove("open");
-                                                                                document.body.classList.remove("no-scroll");
-                                                                            }
+                    function closeBox() {
+                        overlay.classList.remove("open");
+                        document.body.classList.remove("no-scroll");
+                    }
 
-                                                                            // .picture の画像をタップしたら拡大表示
-                                                                            document.querySelectorAll(".picture").forEach(function (img) {
-                                                                                img.addEventListener("click", function () {
-                                                                                    openBox(img);
-                                                                                });
-                                                                            });
+                    // .picture の画像をタップしたら拡大表示
+                    document.querySelectorAll(".picture").forEach(function (img) {
+                        img.addEventListener("click", function () {
+                            openBox(img);
+                        });
+                    });
 
-                                                                            // 画面のどこをタップしても閉じる
-                                                                            overlay.addEventListener("click", closeBox);
+                    // 画面のどこをタップしても閉じる
+                    overlay.addEventListener("click", closeBox);
 
-                                                                            // Escキーでも閉じる
-                                                                            document.addEventListener("keydown", function (e) {
-                                                                                if (e.key === "Escape") closeBox();
-                                                                            });
-})();
-    </script>
-    <script>
-// ヘッダーの高さをCSS変数に入れる（桃の写真の高さ計算用）
-const header = document.querySelector(".header");
-function setHeaderHeight() {
-                            document.documentElement.style.setProperty("--header-h", header.offsetHeight + "px");
-}
-setHeaderHeight();
-window.addEventListener("resize", setHeaderHeight);
-window.addEventListener("load", setHeaderHeight); // ロゴ画像の読み込み後にも測り直す
+                    // Escキーでも閉じる
+                    document.addEventListener("keydown", function (e) {
+                        if (e.key === "Escape") closeBox();
+                    });
+                })();
     </script>
 
-    <!--アニメーション設定-->
+    <!--ヘッダーの高さをCSS変数に入れる（暗記パンの写真の高さ計算用）-->
     <script>
-const targets = document.querySelectorAll(".picture");
+                const header = document.querySelector(".header");
 
-const observer = new IntersectionObserver(function (entries) {
-            entries.forEach(function (entry) {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add("show");
-                    observer.unobserve(entry.target);
+                function setHeaderHeight() {
+                    document.documentElement.style.setProperty("--header-h", header.offsetHeight + "px");
                 }
-            });
-}, { threshold: 0.6});   /* 10%見えたら表示 */
 
-targets.forEach(function (img) {
-            observer.observe(img);
-});
+                setHeaderHeight();
+                window.addEventListener("resize", setHeaderHeight);
+                window.addEventListener("orientationchange", setHeaderHeight);
+                window.addEventListener("load", setHeaderHeight); // ロゴ画像の読み込み後にも測り直す
     </script>
-    
+
+    <!--アニメーション設定（見えたら写真をふわっと表示）-->
+    <script>
+                const targets = document.querySelectorAll(".picture");
+
+                const observer = new IntersectionObserver(function (entries) {
+                    entries.forEach(function (entry) {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add("show");
+                            observer.unobserve(entry.target);
+                        }
+                    });
+                }, { threshold: 0.2 });   /* 20%見えたら表示（スマホ横向きでも表示されるよう低めに設定） */
+
+                targets.forEach(function (img) {
+                    observer.observe(img);
+                });
+    </script>
+
 </body>
 </html>
+
